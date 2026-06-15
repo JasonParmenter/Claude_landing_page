@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="103.08829mm"
+   height="46.413216mm"
+   viewBox="0 0 103.08829 46.413216"
+   version="1.1"
+   id="svg1"
+   xml:space="preserve"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"><defs
+     id="defs1"><linearGradient
+       id="swatch1"><stop
+         style="stop-color:#ffffff;stop-opacity:1;"
+         offset="0"
+         id="stop1" /></linearGradient></defs><text
+     xml:space="preserve"
+     style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:41.9638px;font-family:Helvetica;-inkscape-font-specification:'Helvetica, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#ffffff;stroke-width:3.49701"
+     x="-4.5283194"
+     y="49.090179"
+     id="text1"
+     transform="scale(1.0713624,0.93339097)"><tspan
+       id="tspan1"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:41.9638px;font-family:Skia;-inkscape-font-specification:'Skia, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#ffffff;stroke-width:3.49701"
+       x="-4.5283194"
+       y="49.090179">FUEL</tspan></text><g
+     id="layer1"
+     transform="translate(-33.829949,-23.20588)"><ellipse
+       style="fill:#e0352f;fill-opacity:1;stroke-width:0.0581618"
+       id="path1"
+       ry="6.2621784"
+       rx="6.4241309"
+       cy="35.863415"
+       cx="70.995445" /><path
+       d="m 68.391038,27.82707 -2.658846,4.661067 10.657731,0.0648 -2.730382,-4.6153 -2.72092,-4.731756 z"
+       style="fill:#e0352f;fill-opacity:0.997996;stroke-width:0.0494848"
+       id="path3" /></g></svg>

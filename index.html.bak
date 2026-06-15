@@ -1,0 +1,1427 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FUEL by Teton Technology | Fuel Operations Made Clear</title>
+    <meta
+      name="description"
+      content="FUEL by Teton Technology helps operators manage fuel utilization, environmental logging, tank monitoring, alerts, and compliance reporting."
+    >
+    <style>
+      :root {
+        --ink: #1f222a;
+        --muted: #667083;
+        --line: #dde2e8;
+        --surface: #f4f5f7;
+        --white: #ffffff;
+        --navy: #2c4054;
+        --navy-dark: #243547;
+        --navy-soft: #354c63;
+        --red: #df3f3b;
+        --red-dark: #c93431;
+        --red-soft: #fdecec;
+        --yellow: #f5e500;
+        --shadow: 0 18px 48px rgba(31, 34, 42, 0.1);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        background: var(--surface);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .site-shell {
+        overflow-x: clip;
+      }
+
+      .container {
+        width: min(1160px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        background: var(--navy);
+        backdrop-filter: blur(14px);
+      }
+
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 76px;
+        gap: 24px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        color: var(--white);
+        font-weight: 800;
+        letter-spacing: 0.02em;
+      }
+
+      .brand-logo {
+        display: block;
+        width: 112px;
+        height: auto;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        color: var(--white);
+        font-size: 15px;
+        font-weight: 650;
+      }
+
+      .nav-cta,
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 46px;
+        padding: 0 18px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        font-weight: 750;
+      }
+
+      .button-primary,
+      .nav-cta {
+        color: var(--white);
+        background: var(--red);
+        box-shadow: 0 12px 28px rgba(223, 63, 59, 0.25);
+      }
+
+      .button-primary:hover,
+      .nav-cta:hover {
+        background: var(--red-dark);
+      }
+
+      .button-secondary {
+        border-color: var(--line);
+        color: var(--ink);
+        background: var(--white);
+      }
+
+      .hero {
+        position: relative;
+        padding: 86px 0 70px;
+        background: var(--surface);
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(420px, 1.05fr);
+        gap: 58px;
+        align-items: center;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 18px;
+        padding: 7px 10px;
+        border: 1px solid #f3c7c5;
+        border-radius: 8px;
+        color: var(--red-dark);
+        background: var(--red-soft);
+        font-size: 13px;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 780px;
+        margin-bottom: 22px;
+        font-size: clamp(42px, 6vw, 76px);
+        line-height: 0.96;
+        letter-spacing: 0;
+      }
+
+      .accent {
+        color: var(--red);
+      }
+
+      .hero-copy {
+        max-width: 640px;
+        color: var(--muted);
+        font-size: 20px;
+        line-height: 1.62;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 32px;
+      }
+
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 40px;
+      }
+
+      .stat {
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--white);
+      }
+
+      .stat strong {
+        display: block;
+        font-size: 24px;
+      }
+
+      .stat span {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.35;
+      }
+
+      .dashboard-wrap {
+        position: relative;
+        min-width: 0;
+      }
+
+      .dashboard-card {
+        border: 1px solid rgba(31, 34, 42, 0.12);
+        border-radius: 8px;
+        overflow: hidden;
+        background: var(--white);
+        box-shadow: var(--shadow);
+      }
+
+      .product-shot {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .product-shot.hero-shot {
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        object-position: left top;
+      }
+
+      .dash-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 18px 20px;
+        border-bottom: 1px solid var(--line);
+        color: var(--white);
+        background: var(--navy);
+      }
+
+      .dash-title {
+        font-weight: 850;
+      }
+
+      .dash-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: rgba(255, 255, 255, 0.82);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 999px;
+        background: var(--red);
+      }
+
+      .dash-body {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 18px;
+        padding: 20px;
+      }
+
+      .location-list,
+      .detail-panel,
+      .graph-panel {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--white);
+      }
+
+      .location-list {
+        display: grid;
+        gap: 10px;
+        padding: 14px;
+      }
+
+      .location-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+        align-items: center;
+        padding: 13px;
+        border-radius: 8px;
+        background: var(--surface);
+      }
+
+      .location-row.active {
+        outline: 2px solid rgba(223, 63, 59, 0.16);
+        background: var(--red-soft);
+      }
+
+      .location-row strong,
+      .detail-panel strong {
+        display: block;
+        font-size: 14px;
+      }
+
+      .location-row span,
+      .detail-panel span {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .pill {
+        min-width: 70px;
+        padding: 8px 10px;
+        border-radius: 999px;
+        text-align: center;
+        color: var(--navy-dark);
+        background: #edf1f5;
+        font-size: 12px;
+        font-weight: 850;
+      }
+
+      .pill.low {
+        color: #7a5b00;
+        background: #fff2a6;
+      }
+
+      .pill.alert {
+        color: #8f241b;
+        background: #ffd3cd;
+      }
+
+      .detail-stack {
+        display: grid;
+        gap: 18px;
+      }
+
+      .detail-panel {
+        padding: 18px;
+      }
+
+      .tank-meter {
+        display: grid;
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .meter-line {
+        height: 12px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: #e7ebf0;
+      }
+
+      .meter-line div {
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--red), var(--navy-soft));
+      }
+
+      .graph-panel {
+        grid-column: 1 / -1;
+        padding: 18px;
+      }
+
+      .bars {
+        display: grid;
+        grid-template-columns: repeat(14, 1fr);
+        align-items: end;
+        gap: 8px;
+        height: 120px;
+        margin-top: 18px;
+      }
+
+      .bars i {
+        display: block;
+        border-radius: 8px 8px 0 0;
+        background: linear-gradient(180deg, var(--red), var(--navy-soft));
+      }
+
+      .section {
+        padding: 86px 0;
+      }
+
+      .section.alt {
+        background: var(--white);
+      }
+
+      .section-head {
+        max-width: 760px;
+        margin-bottom: 34px;
+      }
+
+      .section-head.center {
+        margin-right: auto;
+        margin-left: auto;
+        text-align: center;
+      }
+
+      h2 {
+        margin-bottom: 14px;
+        font-size: clamp(32px, 4vw, 52px);
+        line-height: 1.05;
+        letter-spacing: 0;
+      }
+
+      .section-head p,
+      .lead {
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1.7;
+      }
+
+      .benefit-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+
+      .benefit-card,
+      .use-card,
+      .quote-card {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--white);
+        box-shadow: 0 10px 28px rgba(31, 34, 42, 0.04);
+      }
+
+      .benefit-card {
+        padding: 24px;
+      }
+
+      .app-showcase {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+        align-items: stretch;
+      }
+
+      .screen-card {
+        display: flex;
+        min-width: 0;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--white);
+        box-shadow: 0 10px 28px rgba(31, 34, 42, 0.05);
+        flex-direction: column;
+      }
+
+      .screen-copy {
+        padding: 18px;
+      }
+
+      .screen-copy h3 {
+        margin-bottom: 6px;
+        font-size: 18px;
+      }
+
+      .screen-copy p {
+        margin-bottom: 0;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .screen-card img {
+        display: block;
+        width: 100%;
+        height: 390px;
+        object-fit: cover;
+        object-position: center;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .scroll-showcase {
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+        gap: 42px;
+        align-items: stretch;
+      }
+
+      .scroll-visual {
+        min-height: 520px;
+      }
+
+      .visual-stage {
+        position: sticky;
+        top: 106px;
+        min-height: 520px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+
+      .visual-frame {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 22px;
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+        transition:
+          opacity 420ms ease,
+          transform 520ms ease;
+      }
+
+      .visual-frame.is-active {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      .visual-frame img {
+        display: block;
+        width: 100%;
+        max-height: 450px;
+        object-fit: contain;
+      }
+
+      .visual-frame-stack {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 100%;
+      }
+
+      .visual-frame-stack .visual-layer {
+        grid-area: 1 / 1;
+        transition: opacity 130ms ease;
+      }
+
+      .visual-frame-stack .visual-layer-detail {
+        opacity: 0;
+      }
+
+      .visual-frame-stack .visual-layer-overview {
+        opacity: 1;
+      }
+
+      .showcase-steps {
+        display: grid;
+        gap: 22px;
+        padding: 20px 0 430px;
+      }
+
+      .showcase-step {
+        min-height: 330px;
+        padding: 28px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--white);
+        box-shadow: 0 10px 28px rgba(31, 34, 42, 0.04);
+        opacity: 0.58;
+        transform: translateY(8px);
+        transition:
+          border-color 260ms ease,
+          opacity 260ms ease,
+          transform 260ms ease,
+          box-shadow 260ms ease;
+      }
+
+      .showcase-step.has-crossfade {
+        min-height: 470px;
+      }
+
+      .showcase-step.is-active {
+        border-color: rgba(223, 63, 59, 0.35);
+        opacity: 1;
+        transform: translateY(0);
+        box-shadow: 0 20px 44px rgba(31, 34, 42, 0.08);
+      }
+
+      .step-kicker {
+        display: inline-flex;
+        margin-bottom: 16px;
+        padding: 6px 9px;
+        border-radius: 999px;
+        color: var(--red);
+        background: var(--red-soft);
+        font-size: 12px;
+        font-weight: 850;
+        text-transform: uppercase;
+      }
+
+      .showcase-step h3 {
+        margin-bottom: 12px;
+        font-size: 28px;
+        line-height: 1.12;
+      }
+
+      .showcase-step p {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.65;
+      }
+
+      .showcase-step ul {
+        display: grid;
+        gap: 10px;
+        margin: 20px 0 0;
+        padding: 0;
+        color: var(--muted);
+        list-style: none;
+      }
+
+      .showcase-step li {
+        display: grid;
+        grid-template-columns: 20px 1fr;
+        gap: 8px;
+        line-height: 1.45;
+      }
+
+      .showcase-step li::before {
+        color: var(--red);
+        content: "✓";
+        font-weight: 900;
+      }
+
+      .icon {
+        display: grid;
+        width: 44px;
+        height: 44px;
+        margin-bottom: 18px;
+        place-items: center;
+        border-radius: 8px;
+        color: var(--red);
+        background: var(--red-soft);
+        font-weight: 900;
+      }
+
+      .benefit-card h3,
+      .use-card h3 {
+        margin-bottom: 10px;
+        font-size: 19px;
+      }
+
+      .benefit-card p,
+      .use-card p,
+      .quote-card p {
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 58px;
+        align-items: start;
+      }
+
+      .check-list {
+        display: grid;
+        gap: 14px;
+        margin: 28px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .check-list li {
+        display: grid;
+        grid-template-columns: 28px 1fr;
+        gap: 10px;
+        align-items: start;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .check-list li::before {
+        display: grid;
+        width: 24px;
+        height: 24px;
+        place-items: center;
+        border-radius: 999px;
+        color: var(--white);
+        background: var(--red);
+        content: "✓";
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      .flow-panel {
+        display: grid;
+        gap: 14px;
+      }
+
+      .field-card {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--white);
+        box-shadow: 0 10px 28px rgba(31, 34, 42, 0.05);
+      }
+
+      .field-card img {
+        display: block;
+        width: 100%;
+        height: 230px;
+        object-fit: cover;
+      }
+
+      .field-card div {
+        padding: 18px;
+      }
+
+      .field-card h3 {
+        margin-bottom: 6px;
+        font-size: 18px;
+      }
+
+      .field-card p {
+        margin-bottom: 0;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .flow-step {
+        display: grid;
+        grid-template-columns: 62px 1fr;
+        gap: 18px;
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--white);
+      }
+
+      .step-number {
+        display: grid;
+        width: 50px;
+        height: 50px;
+        place-items: center;
+        border-radius: 8px;
+        color: var(--red);
+        background: var(--red-soft);
+        font-weight: 900;
+      }
+
+      .flow-step h3 {
+        margin-bottom: 6px;
+        font-size: 18px;
+      }
+
+      .flow-step p {
+        margin-bottom: 0;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .use-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+
+      .use-card {
+        padding: 24px;
+      }
+
+      .tag {
+        display: inline-flex;
+        margin-bottom: 18px;
+        padding: 6px 9px;
+        border-radius: 999px;
+        color: var(--red);
+        background: var(--red-soft);
+        font-size: 12px;
+        font-weight: 850;
+        text-transform: uppercase;
+      }
+
+      .quote-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+
+      .quote-card {
+        padding: 28px;
+      }
+
+      .quote-card blockquote {
+        margin: 0;
+        color: var(--ink);
+        font-size: 19px;
+        line-height: 1.55;
+      }
+
+      .quote-card cite {
+        display: block;
+        margin-top: 18px;
+        color: var(--muted);
+        font-style: normal;
+        font-weight: 750;
+      }
+
+      .cta-band {
+        padding: 64px;
+        border-radius: 8px;
+        color: var(--white);
+        background:
+          linear-gradient(135deg, rgba(44, 64, 84, 0.96), rgba(36, 53, 71, 0.96)),
+          linear-gradient(90deg, var(--navy), var(--navy-dark));
+      }
+
+      .cta-band {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 28px;
+        align-items: center;
+      }
+
+      .cta-band h2 {
+        margin-bottom: 12px;
+      }
+
+      .cta-band p {
+        max-width: 700px;
+        margin-bottom: 0;
+        color: rgba(255, 255, 255, 0.82);
+        font-size: 18px;
+        line-height: 1.65;
+      }
+
+      .cta-band .button-secondary {
+        border-color: rgba(255, 255, 255, 0.4);
+      }
+
+      footer {
+        padding: 34px 0 44px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        background: var(--white);
+      }
+
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        gap: 24px;
+        flex-wrap: wrap;
+        font-size: 14px;
+      }
+
+      @media (max-width: 980px) {
+        .hero-grid,
+        .split,
+        .cta-band,
+        .app-showcase,
+        .scroll-showcase {
+          grid-template-columns: 1fr;
+        }
+
+        .scroll-visual {
+          position: relative;
+          top: auto;
+        }
+
+        .visual-stage {
+          position: relative;
+          top: auto;
+        }
+
+        .showcase-steps {
+          padding-bottom: 0;
+        }
+
+        .benefit-grid,
+        .use-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .cta-band {
+          padding: 42px;
+        }
+      }
+
+      @media (max-width: 680px) {
+        .container {
+          width: min(100% - 28px, 1160px);
+        }
+
+        .nav-inner {
+          min-height: auto;
+          padding: 14px 0;
+        }
+
+        .brand-logo {
+          width: 96px;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .nav-cta {
+          min-height: 42px;
+          padding: 0 12px;
+          font-size: 14px;
+        }
+
+        .hero {
+          padding: 46px 0 52px;
+        }
+
+        .hero-grid,
+        .split {
+          gap: 34px;
+        }
+
+        .dashboard-wrap {
+          min-width: 0;
+        }
+
+        .dash-body,
+        .hero-stats,
+        .benefit-grid,
+        .use-grid,
+        .quote-grid,
+        .app-showcase,
+        .scroll-showcase {
+          grid-template-columns: 1fr;
+        }
+
+        .screen-card img {
+          height: auto;
+          max-height: 360px;
+        }
+
+        .scroll-visual,
+        .visual-stage {
+          min-height: 310px;
+        }
+
+        .visual-frame {
+          padding: 12px;
+        }
+
+        .visual-frame img {
+          max-height: 250px;
+        }
+
+        .showcase-step {
+          min-height: auto;
+          padding: 22px;
+        }
+
+        .showcase-step h3 {
+          font-size: 23px;
+        }
+
+        .graph-panel {
+          grid-column: auto;
+        }
+
+        .dash-body {
+          padding: 14px;
+        }
+
+        .bars {
+          gap: 5px;
+          height: 84px;
+        }
+
+        .section {
+          padding: 58px 0;
+        }
+
+        .cta-band {
+          padding: 30px 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="nav">
+        <div class="container nav-inner">
+          <a class="brand" href="#">
+            <img class="brand-logo" src="assets/Fuel_logo_white.svg" alt="FUEL">
+          </a>
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="#platform">Platform</a>
+            <a href="#product">Product</a>
+            <a href="#flow">How it works</a>
+            <a href="#use-cases">Use cases</a>
+            <a href="#proof">Proof</a>
+          </nav>
+          <a class="nav-cta" href="https://www.tetontechnology.com/contact-us.html">Request a demo</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="container hero-grid">
+            <div>
+              <h1>Know <span class="accent">every tank</span>, every site, every day.</h1>
+              <p class="hero-copy">
+                FUEL brings real-time tank monitoring, ATG data, mobile
+                inspections, delivery insights, and compliance reporting into
+                one clear app for fuel operators.
+              </p>
+              <div class="hero-actions">
+                <a class="button button-primary" href="https://www.tetontechnology.com/contact-us.html">
+                  Request a demo
+                </a>
+                <a class="button button-secondary" href="https://fuel.tetontechnology.com/">
+                  Customer login
+                </a>
+              </div>
+              <div class="hero-stats" aria-label="Key platform capabilities">
+                <div class="stat">
+                  <strong>24/7</strong>
+                  <span>Remote access to tank levels and alarms</span>
+                </div>
+                <div class="stat">
+                  <strong>ATG</strong>
+                  <span>Integrates with most automatic tank gauges</span>
+                </div>
+                <div class="stat">
+                  <strong>Logs</strong>
+                  <span>Inspection records and reports in one place</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="dashboard-wrap" aria-label="FUEL dashboard concept">
+              <div class="dashboard-card">
+                <img
+                  class="product-shot hero-shot"
+                  src="assets/fuel-dashboard-desktop-phone.png"
+                  alt="FUEL dashboard shown on a laptop with the mobile site tank detail view overlaid on a phone"
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="platform">
+          <div class="container">
+            <div class="section-head center">
+              <h2>One app for utilization, inspections, and environmental logs.</h2>
+              <p>
+                FUEL gives owners, operators, and distributors a shared view of
+                what is happening in the field, without chasing phone calls,
+                spreadsheets, screenshots, or paper inspection files.
+              </p>
+            </div>
+            <div class="benefit-grid">
+              <article class="benefit-card">
+                <div class="icon">01</div>
+                <h3>Real-time visibility</h3>
+                <p>
+                  See tank volume, ullage, current alarms, recent deliveries,
+                  daily sales, and location status from anywhere.
+                </p>
+              </article>
+              <article class="benefit-card">
+                <div class="icon">02</div>
+                <h3>Smarter routing</h3>
+                <p>
+                  Estimate days to empty and help vendors improve delivery
+                  timing across single-site and multi-station networks.
+                </p>
+              </article>
+              <article class="benefit-card">
+                <div class="icon">03</div>
+                <h3>Compliance made easier</h3>
+                <p>
+                  Store site documents, inspection records, photos, and compile
+                  reports ready for managers and regulators.
+                </p>
+              </article>
+              <article class="benefit-card">
+                <div class="icon">04</div>
+                <h3>Mobile inspections</h3>
+                <p>
+                  Guide operators through weekly walkthroughs, photo capture,
+                  site notes, and cloud-saved inspection history.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section alt" id="product">
+          <div class="container">
+            <div class="section-head center">
+              <h2>See the FUEL app in action.</h2>
+              <p>
+                Give teams a clear view of tank monitoring, compliance status,
+                site detail, and reporting without switching between separate
+                tools or manual spreadsheets.
+              </p>
+            </div>
+            <div class="scroll-showcase" data-scroll-showcase>
+              <div class="scroll-visual" aria-hidden="true">
+                <div class="visual-stage">
+                  <div class="visual-frame is-active" data-visual-frame="0">
+                    <div class="visual-frame-stack" data-frame-crossfade>
+                      <img
+                        class="visual-layer visual-layer-overview"
+                        src="assets/dashboard-on-mac.png"
+                        alt=""
+                      >
+                      <img
+                        class="visual-layer visual-layer-detail"
+                        src="assets/tank-on-mac.png"
+                        alt=""
+                      >
+                    </div>
+                  </div>
+                  <div class="visual-frame" data-visual-frame="1">
+                    <img src="assets/mockup-reporting-computer.png" alt="">
+                  </div>
+                  <div class="visual-frame" data-visual-frame="2">
+                    <img src="assets/level-history-desktop-phone.png" alt="">
+                  </div>
+                </div>
+              </div>
+              <div class="showcase-steps">
+                <article class="showcase-step has-crossfade is-active" data-showcase-step="0">
+                  <span class="step-kicker">Tank monitoring</span>
+                  <h3>Monitor tank levels from one dashboard</h3>
+                  <p>
+                    See fuel levels, ullage, deliveries, and daily gallons
+                    pumped across every location.
+                  </p>
+                  <ul>
+                    <li>Filter locations by days to empty or account details</li>
+                    <li>Open tank cards and site detail in one workflow</li>
+                  </ul>
+                </article>
+                <article class="showcase-step" data-showcase-step="1">
+                  <span class="step-kicker">Environmental logs</span>
+                  <h3>Bring compliance status into the same workflow</h3>
+                  <p>
+                    Keep inspections, status checks, and missing records visible
+                    alongside operational tank data.
+                  </p>
+                  <ul>
+                    <li>Spot current, missing, and needs-attention records</li>
+                    <li>Export compliance data when reports are due</li>
+                  </ul>
+                </article>
+                <article class="showcase-step" data-showcase-step="2">
+                  <span class="step-kicker">Mobile access</span>
+                  <h3>Keep field teams connected to the same information</h3>
+                  <p>
+                    Give teams the same site activity and inspection context
+                    from the office or the field.
+                  </p>
+                  <ul>
+                    <li>Check site information from desktop or mobile</li>
+                    <li>Capture inspection context while it is still fresh</li>
+                  </ul>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section alt" id="flow">
+          <div class="container split">
+            <div>
+              <div class="section-head">
+                <h2>From tank data to decisions in minutes.</h2>
+                <p>
+                  FUEL connects below-ground ATG systems and above-ground tank
+                  monitoring into one simple app experience, then turns that
+                  data into the operational views teams actually need.
+                </p>
+              </div>
+              <ul class="check-list">
+                <li>Filter stations by sales rep, location, days to empty, or custom site keywords.</li>
+                <li>Open a location sidebar for tank detail, alarms, deliveries, and daily sales.</li>
+                <li>Review historical levels to verify deliveries and spot unusual depletion rates.</li>
+                <li>Receive text or email notifications when alarms occur or clear.</li>
+              </ul>
+            </div>
+            <div class="flow-panel">
+              <article class="field-card">
+                <img
+                  src="assets/fuel-laptop-phone.png"
+                  alt="FUEL dashboard visible on a laptop and phone"
+                >
+                <div>
+                  <h3>Access your operation from the office or the field</h3>
+                  <p>
+                    Review tank status, inspection data, and site activity from
+                    desktop or mobile without waiting for a call from the store.
+                  </p>
+                </div>
+              </article>
+              <article class="flow-step">
+                <div class="step-number">1</div>
+                <div>
+                  <h3>Connect the source</h3>
+                  <p>
+                    Pair with existing ATG systems or Teton's above-ground
+                    telemetry and radar sensor package.
+                  </p>
+                </div>
+              </article>
+              <article class="flow-step">
+                <div class="step-number">2</div>
+                <div>
+                  <h3>Centralize operations</h3>
+                  <p>
+                    Bring tank levels, alarms, sales context, inspection files,
+                    and site documents into the FUEL dashboard.
+                  </p>
+                </div>
+              </article>
+              <article class="flow-step">
+                <div class="step-number">3</div>
+                <div>
+                  <h3>Act with confidence</h3>
+                  <p>
+                    Plan deliveries, respond to alarms, prepare compliance
+                    reports, and keep teams aligned from desktop or mobile.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="use-cases">
+          <div class="container">
+            <div class="section-head">
+              <h2>Built for the fuel operations that cannot afford guesswork.</h2>
+              <p>
+                Whether you manage one location or a distributed network, the
+                FUEL helps each team see the same real-time tank picture and
+                keep the right environmental records close at hand.
+              </p>
+            </div>
+            <div class="use-grid">
+              <article class="use-card">
+                <span class="tag">C-stores</span>
+                <h3>Stay ahead of daily operations</h3>
+                <p>
+                  Monitor tanks, alarms, inspections, and compliance documents
+                  without waiting to be on site.
+                </p>
+              </article>
+              <article class="use-card">
+                <span class="tag">Distributors</span>
+                <h3>Plan delivery routes with better context</h3>
+                <p>
+                  Know customer tank levels before the call and support more
+                  organized, professional service.
+                </p>
+              </article>
+              <article class="use-card">
+                <span class="tag">Bulk plants</span>
+                <h3>Track inventory across locations</h3>
+                <p>
+                  Combine site-level data, depletion trends, and delivery
+                  records into a single operations view.
+                </p>
+              </article>
+              <article class="use-card">
+                <span class="tag">Above ground</span>
+                <h3>Add reliable remote monitoring</h3>
+                <p>
+                  Use wireless telemetry and radar sensors to report accurate
+                  levels and integrate them into the same FUEL app.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section alt" id="proof">
+          <div class="container">
+            <div class="section-head center">
+              <h2>Practical technology with real field value.</h2>
+              <p>
+                Customers use FUEL to reduce guesswork, keep better records,
+                and bring more confidence to everyday fuel decisions.
+              </p>
+            </div>
+            <div class="quote-grid">
+              <article class="quote-card">
+                <blockquote>
+                  "I love being able to see my fuel levels from home or when
+                  I'm on the road. This product has been well worth the investment."
+                </blockquote>
+                <cite>Jarom Christensen, Hitt The Road Convenient Store</cite>
+              </article>
+              <article class="quote-card">
+                <blockquote>
+                  "We no longer have to ask our customers about current tank
+                  levels, since we know the tank levels 24/7."
+                </blockquote>
+                <cite>Rod Honstein, Honstein Oil &amp; Distributing, LLC</cite>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="cta-band">
+              <div>
+                <h2>Ready to simplify fuel utilization and environmental logging?</h2>
+                <p>
+                  Start with a walkthrough of your sites, tanks, reporting
+                  needs, and current monitoring setup. FUEL can help map the
+                  fastest path to a cleaner system.
+                </p>
+              </div>
+              <div class="hero-actions">
+                <a class="button button-secondary" href="https://www.tetontechnology.com/contact-us.html">
+                  Contact Teton
+                </a>
+                <a class="button button-secondary" href="mailto:info@tetontechnology.com">
+                  Email sales
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div class="container footer-inner">
+          <div>
+            <strong>FUEL by Teton Technology Group, LLC</strong><br>
+            Fuel Utilization &amp; Environmental Logging
+          </div>
+          <div>
+            <a href="tel:12087575040">(208) 757-5040</a> &nbsp;|&nbsp;
+            <a href="mailto:info@tetontechnology.com">info@tetontechnology.com</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script>
+      (() => {
+        const showcase = document.querySelector("[data-scroll-showcase]");
+        if (!showcase) return;
+
+        const steps = [...showcase.querySelectorAll("[data-showcase-step]")];
+        const frames = [...showcase.querySelectorAll("[data-visual-frame]")];
+        const firstCrossfade = showcase.querySelector("[data-frame-crossfade]");
+        const firstOverview = firstCrossfade?.querySelector(
+          ".visual-layer-overview"
+        );
+        const firstDetail = firstCrossfade?.querySelector(
+          ".visual-layer-detail"
+        );
+        if (!steps.length || !frames.length) return;
+
+        let activeIndex = 0;
+        let ticking = false;
+
+        const setActive = (index) => {
+          if (index === activeIndex) return;
+          activeIndex = index;
+          steps.forEach((step, stepIndex) => {
+            step.classList.toggle("is-active", stepIndex === index);
+          });
+          frames.forEach((frame, frameIndex) => {
+            frame.classList.toggle("is-active", frameIndex === index);
+          });
+        };
+
+        const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+
+        const updateCrossfade = (viewportTarget) => {
+          if (!firstCrossfade || !firstOverview || !firstDetail || !steps[0]) {
+            return;
+          }
+
+          if (activeIndex !== 0) {
+            firstOverview.style.opacity = "1";
+            firstDetail.style.opacity = "0";
+            return;
+          }
+
+          const rect = steps[0].getBoundingClientRect();
+          const rawProgress =
+            (viewportTarget - rect.top - rect.height * 0.42) /
+            (rect.height * 0.25);
+          const progress = clamp(rawProgress, 0, 1);
+          firstOverview.style.opacity = (1 - progress).toFixed(3);
+          firstDetail.style.opacity = progress.toFixed(3);
+        };
+
+        const update = () => {
+          const viewportTarget = window.innerHeight * 0.48;
+          let nextIndex = 0;
+          let nearest = Number.POSITIVE_INFINITY;
+
+          steps.forEach((step, index) => {
+            const rect = step.getBoundingClientRect();
+            const distance = Math.abs(rect.top + rect.height * 0.32 - viewportTarget);
+            if (distance < nearest) {
+              nearest = distance;
+              nextIndex = index;
+            }
+          });
+
+          setActive(nextIndex);
+          updateCrossfade(viewportTarget);
+          ticking = false;
+        };
+
+        const requestUpdate = () => {
+          if (ticking) return;
+          ticking = true;
+          window.requestAnimationFrame(update);
+        };
+
+        update();
+        window.addEventListener("scroll", requestUpdate, { passive: true });
+        window.addEventListener("resize", requestUpdate);
+      })();
+    </script>
+  </body>
+</html>
